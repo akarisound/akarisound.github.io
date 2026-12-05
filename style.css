@@ -323,7 +323,7 @@ body.lang-en .en { display: revert; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('images/26.png');
+  background-image: url('images/canva/26.png');
   background-size: cover;
   background-position: top center;
   transform: scale(1.05);
