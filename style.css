@@ -831,11 +831,15 @@ body.lang-en .en { display: revert; }
 .atm-slide {
   flex: 0 0 100%;
   aspect-ratio: 16/9;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .atm-slide img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 .atm-btn {

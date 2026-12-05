@@ -126,6 +126,60 @@ window.addEventListener('load', () => {
 })();
 
 // -------------------------------------------------------
+// 마이크 사진 슬라이더
+// -------------------------------------------------------
+(function () {
+  const slider  = document.getElementById('micSlider');
+  if (!slider) return;
+
+  const slides  = document.getElementById('micSlides');
+  const dotsWrap = document.getElementById('micDots');
+  const counter  = document.getElementById('micCounter');
+  const total    = slides.children.length;
+  let   current  = 0;
+  let   startX   = 0;
+  let   dragging = false;
+
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('button');
+    d.className = 'atm-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', `사진 ${i + 1}`);
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  }
+
+  function goTo(n) {
+    current = (n + total) % total;
+    slides.style.transform = `translateX(-${current * 100}%)`;
+    dotsWrap.querySelectorAll('.atm-dot').forEach((d, i) =>
+      d.classList.toggle('active', i === current));
+    counter.textContent = `${current + 1} / ${total}`;
+  }
+
+  document.getElementById('micPrev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('micNext').addEventListener('click', () => goTo(current + 1));
+
+  slider.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  slider.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend',   e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+  });
+
+  slider.addEventListener('mousedown',  e => { startX = e.clientX; dragging = true; });
+  slider.addEventListener('mouseup',    e => {
+    if (!dragging) return; dragging = false;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+  });
+  slider.addEventListener('mouseleave', () => { dragging = false; });
+})();
+
+// -------------------------------------------------------
 // 애트머스피어 사진 슬라이더
 // -------------------------------------------------------
 (function () {
