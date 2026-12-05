@@ -496,6 +496,14 @@ body.lang-en .en { display: revert; }
   margin-bottom: var(--sp-md);
 }
 
+.chain-artists {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  letter-spacing: 0.03em;
+  margin-top: calc(var(--sp-sm) * -0.5);
+  margin-bottom: var(--sp-md);
+}
+
 /* 시그널 체인 플로우 다이어그램 */
 .chain-flow {
   display: flex;
