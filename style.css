@@ -956,7 +956,7 @@ body.lang-en .en { display: revert; }
 }
 .pricing-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--sp-md);
   margin-top: var(--sp-lg);
 }
