@@ -577,6 +577,33 @@ body.lang-en .en { display: revert; }
   object-position: top center;
   border-radius: var(--radius);
 }
+
+/* 마이크 3장 그리드 */
+.mic-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.mic-main { flex: none; }
+.mic-main img {
+  width: 100%;
+  height: 318px;
+  object-fit: cover;
+  display: block;
+}
+.mic-thumbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.mic-thumbs img {
+  width: 100%;
+  height: 178px;
+  object-fit: cover;
+  display: block;
+}
 .u87-spec-cards {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -787,6 +814,83 @@ body.lang-en .en { display: revert; }
   transition: transform 0.6s var(--ease);
 }
 .gallery-cell-full:hover img { transform: scale(1.03); }
+
+/* 애트머스피어 사진 슬라이더 */
+.atm-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+.atm-slides {
+  display: flex;
+  transition: transform 0.5s var(--ease);
+  will-change: transform;
+}
+.atm-slide {
+  flex: 0 0 100%;
+  aspect-ratio: 16/9;
+}
+.atm-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.atm-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  z-index: 2;
+  transition: background 0.2s;
+  border-radius: 2px;
+}
+.atm-btn:hover { background: rgba(0,0,0,0.7); }
+.atm-btn-prev { left: 1rem; }
+.atm-btn-next { right: 1rem; }
+.atm-dots {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.atm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  border: none;
+  padding: 0;
+}
+.atm-dot.active {
+  background: var(--gold);
+  transform: scale(1.3);
+}
+.atm-counter {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.6);
+  z-index: 2;
+}
 
 /* ============================================================
    장비 리스트 섹션
